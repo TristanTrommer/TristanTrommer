@@ -1,0 +1,601 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* The portrait's sky and suit; a company's colour only ever means the company. */
+:root {
+  --ground: #edf4fc;
+  --surface: #ffffff;
+  --tint: #dbe8f7;
+  --line: #c3d4e8;
+  --ink: #0c1c33;
+  --muted: #4a5d7a;
+  --action: #0b57d0;
+  --on-action: #ffffff;
+  --zalando: #ff5c1c;
+  --eventassets: #d2a93c;
+  --vesselx: #5f93d6;
+}
+
+.dark {
+  --ground: #081527;
+  --surface: #12253f;
+  --tint: #15294a;
+  --line: #2a4366;
+  --ink: #e9f1fb;
+  --muted: #9db0cc;
+  --action: #8abbff;
+  --on-action: #081527;
+}
+
+@theme inline {
+  --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-tint: var(--tint);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-action: var(--action);
+  --color-on-action: var(--on-action);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+    interpolate-size: allow-keywords;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    overflow-x: clip;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--action);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+}
+
+/* One family, its width as the hierarchy: wide for names, narrow for labels. */
+@utility type-wide {
+  font-stretch: 110%;
+}
+
+@utility type-narrow {
+  font-stretch: 90%;
+}
+
+@utility link {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* The page's one width. */
+@utility wrap {
+  width: min(1200px, 100% - 2 * max(20px, 3vw));
+  margin-inline: auto;
+}
+
+@utility button {
+  display: inline-block;
+  padding: 0.875rem 1.625rem;
+  border-radius: 0.75rem;
+  background: var(--action);
+  color: var(--on-action);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    translate 500ms cubic-bezier(0.2, 1.6, 0.4, 1),
+    scale 200ms;
+
+  &:active {
+    scale: 0.96;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+}
+
+/*
+  The home page. What moves is in `helper/motion`; here is how it looks, and
+  that it is complete without: `data-particles` on the document says whether
+  the particles are drawn ("on"), stand ("still") or cannot be ("off").
+*/
+@layer components {
+  .particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .particles canvas {
+    width: 100%;
+    height: 100%;
+  }
+
+  .home {
+    overflow-x: clip;
+    /* The header lies over the first screen. */
+    margin-top: calc(-1 * 4.125rem);
+  }
+
+  .home > section {
+    position: relative;
+  }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 100svh;
+    padding-block: 70px 5svh;
+  }
+
+  .hero h1 {
+    width: max-content;
+    max-width: 100%;
+    margin-left: -0.05em;
+    font-size: clamp(3.2rem, 18.6vw, 6.4rem);
+    line-height: 0.87;
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+  }
+
+  .hero h1 i {
+    display: inline-block;
+    font-style: normal;
+    font-variation-settings:
+      'wdth' var(--wdth, 114),
+      'wght' var(--wght, 720);
+    transform-origin: 0 100%;
+    animation: letter-in 1.25s calc(var(--i) * 48ms + 100ms)
+      cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .hero-rise {
+    animation: rise 900ms var(--delay, 750ms) cubic-bezier(0.16, 1, 0.3, 1)
+      backwards;
+  }
+
+  .face {
+    order: -1;
+    align-self: center;
+    z-index: -1;
+    width: min(84vw, 43svh);
+    aspect-ratio: 1;
+    margin-bottom: 6px;
+  }
+
+  .face img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+  }
+
+  @media (scripting: enabled) {
+    /* The particles take the portrait's place. If they never come, it does. */
+    .face img {
+      animation: appear 600ms 4s backwards;
+    }
+
+    [data-particles='off'] .face img {
+      animation-delay: 0s;
+    }
+
+    [data-particles='on'] .face img,
+    [data-particles='still'] .face img {
+      animation: none;
+      opacity: 0;
+    }
+  }
+
+  @media (width >= 48rem) {
+    .home {
+      margin-top: calc(-1 * 5.25rem);
+    }
+
+    .hero {
+      justify-content: center;
+      padding-block: 88px 6svh;
+    }
+
+    .hero h1 {
+      font-size: clamp(3.5rem, min(11.2vw, 21svh), 11rem);
+    }
+
+    .face {
+      position: absolute;
+      top: 50%;
+      right: 0;
+      width: min(30vw, 58svh, 400px);
+      margin: 0;
+      translate: 0 -47%;
+    }
+
+    [data-particles='on'] .face,
+    [data-particles='still'] .face {
+      right: calc(-40px - max(0px, (100vw - 1440px) * 0.3));
+      width: min(47vw, 76svh, 680px);
+    }
+  }
+
+  /* The career on its axis: complete, or played with the scroll. */
+  .career-stage {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(16px, 3svh, 34px);
+    padding-block: 90px;
+  }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .career {
+      height: 330svh;
+    }
+
+    .career-stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      padding-block: 64px 0;
+    }
+
+    @media (width >= 48rem) {
+      .career {
+        height: 380svh;
+      }
+    }
+  }
+
+  /* Four wheels with the digits 0 to 9. */
+  .year {
+    display: flex;
+    height: 1.1em;
+    margin: -0.15em 0 -0.15em -0.05em;
+    clip-path: inset(0.13em -0.1em);
+    font-size: clamp(5.2rem, min(17vw, 26svh), 15rem);
+    font-weight: 700;
+    font-stretch: 118%;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1em;
+    letter-spacing: -0.05em;
+  }
+
+  .year span {
+    display: flex;
+    flex-direction: column;
+    translate: 0 calc(var(--digit) * -1.1em);
+    transition: translate 700ms cubic-bezier(0.2, 1, 0.3, 1);
+  }
+
+  .year b {
+    height: 1.1em;
+    font-weight: inherit;
+  }
+
+  .plot {
+    position: relative;
+    height: min(52svh, 430px);
+  }
+
+  .plot-year {
+    position: absolute;
+    inset-block: 0;
+    padding-left: 8px;
+    border-left: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-stretch: 88%;
+    line-height: 1;
+  }
+
+  .plot ol {
+    position: absolute;
+    inset: 30px 0 0;
+    display: grid;
+    grid-auto-rows: 1fr;
+  }
+
+  .plot a {
+    position: relative;
+    display: block;
+    height: 100%;
+  }
+
+  .trace-name {
+    position: absolute;
+    bottom: calc(50% + 2px);
+    left: calc(var(--from) * 1%);
+    font-size: clamp(13px, 1.8svh, 15px);
+    font-weight: 500;
+    font-stretch: 92%;
+    line-height: 1.25;
+    white-space: nowrap;
+    transition:
+      opacity 500ms,
+      translate 500ms cubic-bezier(0.2, 1, 0.3, 1);
+  }
+
+  [data-side='end'] .trace-name {
+    right: calc(100% - var(--to) * 1%);
+    left: auto;
+  }
+
+  [data-ahead] .trace-name {
+    opacity: 0;
+    translate: 0 6px;
+  }
+
+  .plot a:hover .trace-name {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .trace-bar {
+    position: absolute;
+    top: calc(50% + 4px);
+    left: calc(var(--from) * 1%);
+    width: calc((var(--to) - var(--from)) * 1%);
+    height: min(2.4svh, 20px);
+    border-radius: 4px;
+    background: var(--color);
+    clip-path: inset(0 calc(100% - var(--filled, 1) * 100%) 0 0);
+    transition: opacity 400ms;
+  }
+
+  .trace-point {
+    width: 4px;
+    margin-left: -2px;
+  }
+
+  [data-particles='on'] .trace-bar,
+  [data-particles='still'] .trace-bar {
+    opacity: 0.2;
+  }
+
+  [data-particles] .plot a:hover .trace-bar {
+    opacity: 0.55;
+  }
+
+  [data-word] {
+    transition: color 450ms;
+  }
+
+  [data-unread] {
+    color: var(--muted);
+  }
+
+  .section-title,
+  .contact-title {
+    margin-left: -0.04em;
+    font-size: clamp(2.6rem, 7.4vw, 6.6rem);
+    font-weight: 680;
+    font-stretch: 112%;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+  }
+
+  .contact-title {
+    width: max-content;
+    max-width: 100%;
+    font-size: clamp(3.4rem, 14.5vw, 13rem);
+    font-weight: 760;
+    font-stretch: 114%;
+    line-height: 0.9;
+    white-space: nowrap;
+  }
+
+  @media (width < 48rem) {
+    .contact-title {
+      /* As large as its ten letters fit on one line. */
+      font-size: calc((100vw - 40px) / 5.85);
+    }
+  }
+
+  /* The particles write it, over the real heading. */
+  [data-particles='on'] .contact-title {
+    color: transparent;
+  }
+
+  [data-particles='still'] .contact-title {
+    color: var(--action);
+  }
+
+  .roles {
+    position: relative;
+    padding-left: clamp(34px, 5vw, 76px);
+  }
+
+  .roles-line {
+    position: absolute;
+    top: 12px;
+    bottom: 0;
+    left: 9px;
+    width: 2px;
+    background: linear-gradient(var(--line) 85%, transparent);
+  }
+
+  .role-node {
+    position: absolute;
+    top: 7px;
+    left: calc(3px - clamp(34px, 5vw, 76px));
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--color);
+  }
+
+  .scene {
+    margin-bottom: clamp(40px, 7svh, 76px);
+    padding-inline: clamp(0px, 7vw, 110px);
+    perspective: 1500px;
+  }
+
+  .scene-stand {
+    transform-origin: 50% 100%;
+  }
+
+  .tilt {
+    position: relative;
+    transform: rotateX(var(--turn-x, 0deg)) rotateY(var(--turn-y, 0deg));
+    transition: transform 500ms cubic-bezier(0.2, 1, 0.3, 1);
+  }
+
+  .scene .tilt {
+    box-shadow: 0 40px 90px -30px
+      color-mix(in oklab, var(--action) 45%, transparent);
+  }
+
+  .tilt::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle at var(--light-x, 50%) var(--light-y, 0%),
+      rgb(255 255 255 / 0.4),
+      transparent 70%
+    );
+    opacity: var(--light, 0);
+    transition: opacity 400ms;
+  }
+
+  /* The light falls on the badge, not on the box around it. */
+  .tilt-cut::after {
+    mask: var(--cut) center / contain no-repeat;
+  }
+
+  .glide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: var(--tint);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      translate 450ms cubic-bezier(0.2, 1, 0.3, 1),
+      width 450ms cubic-bezier(0.2, 1, 0.3, 1),
+      height 450ms cubic-bezier(0.2, 1, 0.3, 1),
+      opacity 250ms;
+  }
+
+  .skill {
+    font-variation-settings:
+      'wdth' 100,
+      'wght' 420;
+    transition:
+      color 250ms,
+      font-variation-settings 350ms;
+  }
+
+  .skill:hover {
+    color: var(--action);
+    font-variation-settings:
+      'wdth' 100,
+      'wght' 700;
+  }
+
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 600ms cubic-bezier(0.2, 1, 0.3, 1),
+      content-visibility 600ms allow-discrete;
+  }
+
+  details[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* Headings widen and the picture stands up as they come into view. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .section-title {
+      animation: widen linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 42%;
+    }
+
+    .scene-stand {
+      animation: stand-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 46%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+}
+
+/* The theme's circle (`components/header.tsx`) is the whole transition. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@keyframes letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.42em) rotate(5deg);
+    font-variation-settings:
+      'wdth' 75,
+      'wght' 200;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes widen {
+  from {
+    opacity: 0.25;
+    font-weight: 250;
+    font-stretch: 75%;
+  }
+}
+
+@keyframes stand-up {
+  from {
+    transform: rotateX(42deg) scale(0.82) translateY(8%);
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "send_metrics": false,
+  "name": "tristantrommer",
+  "main": ".open-next/worker.js",
+  "minify": true,
+  "upload_source_maps": true,
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "observability": {
+    "issues": {
+      "enabled": true
+    },
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "persist": true,
+      "invocation_logs": true
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1,
+      "persist": true
+    }
+  },
+  "assets": {
+    "binding": "ASSETS",
+    "directory": ".open-next/assets"
+  },
+  "r2_buckets": [
+    {
+      "binding": "NEXT_INC_CACHE_R2_BUCKET",
+      "bucket_name": "tristantrommer-cache"
+    }
+  ],
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "tristantrommer"
+    }
+  ],
+  "send_email": [
+    {
+      "name": "SEND_EMAIL",
+      "allowed_sender_addresses": ["noreply@tristantrommer.com"]
+    }
+  ],
+  "route": {
+    "pattern": "tristantrommer.com",
+    "custom_domain": true
+  },
+  "workers_dev": false,
+  "cache": {
+    "enabled": true
+  },
+  "env": {
+    "preview": {
+      "name": "tristantrommer-preview",
+      "main": ".open-next/worker.js",
+      "compatibility_date": "2026-12-17",
+      "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+      "observability": {
+        "issues": {
+          "enabled": true
+        },
+        "logs": {
+          "enabled": true,
+          "head_sampling_rate": 1,
+          "persist": true,
+          "invocation_logs": true
+        },
+        "traces": {
+          "enabled": true,
+          "head_sampling_rate": 1,
+          "persist": true
+        }
+      },
+      "assets": {
+        "binding": "ASSETS",
+        "directory": ".open-next/assets"
+      },
+      "r2_buckets": [
+        {
+          "binding": "NEXT_INC_CACHE_R2_BUCKET",
+          "bucket_name": "tristantrommer-cache-preview"
+        }
+      ],
+      "services": [
+        {
+          "binding": "WORKER_SELF_REFERENCE",
+          "service": "tristantrommer-preview"
+        }
+      ],
+      "send_email": [
+        {
+          "name": "SEND_EMAIL",
+          "allowed_sender_addresses": ["noreply@preview.tristantrommer.com"]
+        }
+      ],
+      "route": {
+        "pattern": "preview.tristantrommer.com",
+        "custom_domain": true
+      },
+      "workers_dev": false,
+      "cache": {
+        "enabled": true
+      }
+    }
+  }
+}

@@ -1,0 +1,97 @@
+# Tristan Trommer
+
+> Personal portfolio of Tristan Trommer, a Software Engineer at Zalando specializing in distributed systems, backend architecture, cloud-native engineering, system architecture, and high-velocity delivery.
+
+Website: https://tristantrommer.com
+Contact: hi@tristantrommer.com
+LinkedIn: https://linkedin.com/in/tristantrommer
+Medium: https://medium.com/@tristantrommer
+GitHub: https://github.com/tristantrommer
+
+## About
+
+Tristan Trommer is a Software Engineer specializing in distributed systems, backend architecture, and cloud-native engineering. He works in high-velocity, high-scale environments where performance, strict availability, and delivery speed directly drive business value.
+
+His engineering philosophy centers on extreme ownership, architectural pragmatism, and execution speed. His work includes refactoring legacy microservices, designing real-time event-streaming pipelines, planning zero-downtime framework migrations, and building full-stack serverless applications from scratch. He focuses on shipping clean, resilient, and highly maintainable code.
+
+He is particularly interested in system-design trade-offs, developer experience, and modernizing complex infrastructure without interrupting live operations.
+
+## Blog
+
+The website displays the latest posts from Tristan Trommer's Medium publication. Read all posts at https://medium.com/@tristantrommer.
+
+## Experience
+
+### Zalando, Berlin, Germany
+
+#### Software Engineer | Full-time, Hybrid | Jun 2025-Present
+
+- Authored the comprehensive technical design documents and infrastructure roadmap to migrate an 88,000-line core Scala/Cats Effect microservice to Kotlin and Spring Boot 4.x on JDK 25. Designed a zero-downtime Strangler Fig strategy leveraging traffic shadowing, feature-flagging, and automated "Double EXCEPT" SQL reconciliation for real-time data parity across 6 planned rollout waves.
+- Achieved the team's highest delivery throughput (120 Jira tickets resolved, 218 Story Points, ~165 merged PRs in 12 months), driving core platform roadmap features with high autonomy and zero production regressions.
+- Designed and deployed a real-time event-driven consumer processing high-concurrency event streams to synchronize distributed platform databases, establishing a single source of truth and eliminating 100% (77 → 0) of data discrepancies.
+- Spearheaded the end-to-end modernization of legacy backend services from Java 8 to Java 21, updating Scala/SBT dependencies and enabling features previously blocked by outdated frameworks.
+- Independently planned and executed the full migration of team orchestration pipelines to modern managed Apache Airflow (MWAA v3), handling IAM access policies, DAG refactoring, and legacy environment decommissioning.
+- Redesigned platform exception workflows, reducing average manual operational touches per issue from 2.4 to 1.8, cutting support ticket volume by 26%, and protecting profit margins by reducing NMV loss by 4%.
+- Designed and shipped an end-to-end task queue architecture (data models, database adapters, routing, and processing logic) across 9 pull requests to automate complex merchant compliance processes.
+- Conducted 100+ instructive code reviews per cycle, anchored onboarding for new hires, and organized a 6–7 hour hands-on AI Adoption Workshop covering Model Context Protocol (MCP) servers and RAG to embed AI tooling into daily engineering workflows.
+
+#### Junior Software Engineer | Full-time, Hybrid | Jul 2024-May 2025
+
+- Transitioned from a Java background to production-grade Scala in under 3 months, becoming a primary maintainer for high-throughput partner-facing APIs.
+- Engineered backend steering capabilities that expanded platform coverage to 96.5% of total Gross Merchandise Value (GMV) and ~80% of Connected Retail GMV.
+- Authored critical features directly inside external team microservices written in Scala, unblocking cross-department product rollouts under tight deadlines.
+- Optimized execution efficiency across legacy data pipelines and microservices while reducing logging verbosity, directly lowering cloud resource usage.
+- Modernized partner notification systems by integrating with centralized communication APIs, improving operational transparency and cutting support inquiries.
+
+#### Junior Software Engineer | Apprenticeship, Hybrid | Aug 2021-Jun 2024
+
+- Developed and maintained microservices, REST APIs, and internal tools in Java and Kotlin, adhering to strict code quality, testing, and version control standards.
+- Refactored critical platform components and supported smooth migrations away from legacy services, reducing technical debt and enhancing system maintainability.
+- Participated across the full software development lifecycle in agile cross-functional teams, leveraging CI/CD workflows, automated testing, and active code reviews.
+
+### EventAssets, Berlin, Germany
+
+#### Founder | Self-employed, Remote | Oct 2025-Present
+
+- Built and bootstrapped a high-performance event-management and media platform end to end (a web app, native iOS and Android apps, and an MCP server for AI assistants), growing to more than 400 events, 12,000 guest photos and videos, and 1,000 guestbook entries with zero infrastructure downtime while owning product design, architecture, localization, and payment flows.
+- Shipped native iOS and Android apps with Expo and React Native from one TypeScript monorepo, sharing the typed API client, data layer, validation, and translations with the Next.js web app.
+- Built a remote MCP server with OAuth sign-in that lets Claude, ChatGPT, Gemini CLI, Cursor, and other AI assistants manage events, guests, RSVPs, seating, agendas, and budgets by chat.
+- Architected a Cloudflare R2 media engine with dynamic edge resizing and WebP/AVIF transcoding, enabling sub-second guest photo uploads while reducing egress and bandwidth costs.
+- Designed and executed a manual Cloudflare D1 database-sharding strategy, scaling capacity from 10 GB to 500 GB, with room for millions of media-metadata records, at sub-50 ms global API responses.
+- Deployed a full-stack serverless platform of six Cloudflare Workers with Hono, Next.js, Stripe, and Cloudflare Queues (emails, ZIP downloads, and push notifications), localized in 17 languages.
+
+### Vessel X, İzmir, Türkiye
+
+#### Intern | Internship, Hybrid | Jun 2023-Aug 2023
+
+- Engineered a serverless backend on GCP (Python, PostgreSQL) to process real-time telemetry and device communications for an autonomous marine vessel.
+- Built low-latency data pipelines and REST endpoints capable of reliable data synchronization under unstable network conditions.
+
+## Skills
+
+- System architecture, distributed systems, system migration, code refactoring, functional programming, agile methodologies, product management, and product marketing.
+- Java, Kotlin, Scala, Python, JavaScript, TypeScript, SQL, JSON, Spring Framework, Cats Effect, Flask, Next.js, React, and Tailwind CSS.
+- REST APIs, message queues, Apache Airflow, OpenTelemetry, jOOQ, unit testing, integration testing, continuous integration, continuous delivery, Git, GitHub, GitLab, Docker, and Kubernetes.
+- Cloudflare, Cloudflare Workers, Cloudflare Containers, Cloudflare D1, Cloudflare R2, Cloudflare Queues, Cloudflare Email Service, AWS, GCP, serverless computing, PostgreSQL, MySQL, and database sharding.
+
+## Projects
+
+### EventAssets | Oct 2025-Present
+
+Website: https://eventassets.com
+
+A high-performance, full-stack serverless event-media platform with more than 400 events, 12,000 guest photos and videos, and 1,000 guestbook entries in 17 languages. It spans a Next.js web app, native iOS and Android apps, and an MCP server that lets AI assistants manage events by chat, built with Hono, Stripe, and six Cloudflare Workers. It includes a custom Cloudflare R2 media engine with dynamic edge image optimization and manual Cloudflare D1 sharding with capacity scaled from 10 GB to 500 GB, delivering sub-50 ms global API latency.
+
+### This website | December 2026
+
+Website: https://tristantrommer.com
+Source: https://github.com/tristantrommer/tristantrommer
+
+A high-performance personal portfolio and engineering blog deployed globally at the edge on Cloudflare Workers. Engineered with TypeScript, Next.js, and Tailwind CSS to achieve zero cold starts, fluid UI interactions, and sub-100ms page load times worldwide.
+
+## Contact
+
+Use the contact form on https://tristantrommer.com/#contact or email hi@tristantrommer.com.
+
+Legal notice: https://tristantrommer.com/legal-notice
+Privacy policy: https://tristantrommer.com/privacy-policy
